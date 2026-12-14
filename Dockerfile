@@ -1,23 +1,26 @@
 FROM php:8.3-apache
 
-# Enable Apache modules used by the app.
+# Enable rewrite + headers.
 RUN a2enmod headers rewrite
+
+# Allow .htaccess to drive routing (AllowOverride All on /var/www/html).
+RUN sed -ri 's!<Directory /var/www/>\s*\n\s*Options Indexes FollowSymLinks\s*\n\s*AllowOverride None!<Directory /var/www/>\n        Options Indexes FollowSymLinks\n        AllowOverride All!g' /etc/apache2/apache2.conf \
+    || true
+
+# Apply via a conf.d snippet too, so it works even if sed above missed the file layout.
+RUN printf '<Directory /var/www/html/>\n    AllowOverride All\n    Require all granted\n</Directory>\n' > /etc/apache2/conf-available/allow-htaccess.conf \
+    && a2enconf allow-htaccess
 
 # Copy project files into the web root.
 COPY . /var/www/html/
 
-# PHP settings (uploads and hardening).
+# PHP runtime settings (uploads and hardening).
 RUN { \
       echo "upload_max_filesize=3M"; \
-      echo "post_max_size=8M"; \
+      echo "post_max_size=4M"; \
       echo "display_errors=Off"; \
       echo "log_errors=On"; \
       echo "expose_php=Off"; \
-      echo "session.cookie_httponly=1"; \
-      echo "session.cookie_samesite=Lax"; \
-      echo "session.use_strict_mode=1"; \
     } > /usr/local/etc/php/conf.d/app.ini
 
-# Render passes $PORT at runtime; Apache listens on 80 by default and
-# Render maps it, but we expose 80 explicitly for local runs too.
 EXPOSE 80

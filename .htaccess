@@ -1,0 +1,19 @@
+# Apache routing for Render (php:8.3-apache image).
+# Mirrors the routes in vercel.json so the app works on both hosts.
+
+RewriteEngine On
+
+# Serve existing static files directly (CSS, JS, images, favicon).
+# First try /public/<path>, then the raw path.
+RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} -f
+RewriteRule ^(.*)$ public/$1 [L]
+
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule .* - [L]
+
+# Route the app endpoints.
+RewriteRule ^submit/?$ api/submit.php [L,QSA]
+RewriteRule ^$         api/index.php  [L,QSA]
+
+# Anything else: not found.
+ErrorDocument 404 "Page not found. <a href='/'>Back to the form</a>."
