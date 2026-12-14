@@ -482,6 +482,7 @@
             .filter(function (x) { return x; }).map(function (x, i) { return (i + 1) + '. ' + x; }).join('  ');
 
         section('Programme', 1, [
+            ['Institute',       val('institute')],
             ['Programme',       val('programme')],
             ['Branches',        branches],
             ['Admission quota', val('quota')]

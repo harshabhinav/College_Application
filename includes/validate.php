@@ -259,12 +259,16 @@ function validate_application(): array
     $c = []; // cleaned values
 
     // --- Step 1: programme ---
+    $c['institute']  = clean_text($_POST['institute'] ?? '');
     $c['programme']  = clean_text($_POST['programme'] ?? '');
     $c['branch1']    = clean_text($_POST['branch1']   ?? '');
     $c['branch2']    = clean_text($_POST['branch2']   ?? '');
     $c['branch3']    = clean_text($_POST['branch3']   ?? '');
     $c['quota']      = clean_text($_POST['quota']     ?? '');
 
+    if ($msg = v_in('Institute', $c['institute'], INSTITUTES)) {
+        $e['institute'] = $msg;
+    }
     if ($c['programme'] !== 'Bachelor of Engineering') {
         $e['programme'] = 'Programme must be Bachelor of Engineering.';
     }

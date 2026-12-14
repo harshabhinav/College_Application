@@ -35,14 +35,50 @@ $examYears   = [$thisYear, $thisYear - 1];
 <header class="site-header">
     <div class="container header-row">
         <div class="brand">
-            <div class="brand-mark" aria-hidden="true"><?= e(COLLEGE_SHORT) ?></div>
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 10L12 4 2 10l10 6 10-6z"></path>
+                    <path d="M6 12v5c3 2 9 2 12 0v-5"></path>
+                </svg>
+            </div>
             <div>
                 <div class="brand-name"><?= e(COLLEGE_NAME) ?></div>
-                <div class="brand-sub">Online admission portal &middot; Academic year <?= e(ACADEMIC_YEAR) ?></div>
+                <div class="brand-sub">Online admissions &middot; Academic year <?= e(ACADEMIC_YEAR) ?></div>
+            </div>
+        </div>
+        <nav class="header-nav" aria-label="Helpful links">
+            <a href="#form-title" class="nav-pill">Apply</a>
+            <a href="#help" class="nav-pill">Help</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-inner">
+        <div class="hero-text">
+            <span class="eyebrow">Admissions <?= e(ACADEMIC_YEAR) ?> &middot; Open now</span>
+            <h1 id="hero-title">Begin your engineering journey.</h1>
+            <p class="hero-sub">
+                A single online form for B.E. admissions across our partner institutes.
+                Takes about 5 minutes. Save progress as you go.
+            </p>
+            <ul class="hero-badges">
+                <li><span class="dotg"></span> Secure &amp; private</li>
+                <li><span class="dotg"></span> Mobile friendly</li>
+                <li><span class="dotg"></span> Print-ready acknowledgement</li>
+            </ul>
+        </div>
+        <div class="hero-card" aria-hidden="true">
+            <div class="hero-card-row"><span>Programme</span><strong>Bachelor of Engineering</strong></div>
+            <div class="hero-card-row"><span>Duration</span><strong>4 years (8 semesters)</strong></div>
+            <div class="hero-card-row"><span>Streams</span><strong>CSE &middot; ISE &middot; AIML &middot; ECE &middot; ME &middot; CE</strong></div>
+            <div class="hero-card-row"><span>Quotas</span><strong>KCET &middot; COMEDK &middot; Management</strong></div>
+            <div class="hero-card-foot">
+                Tip: have your Class X &amp; XII marks and a passport-size photo ready.
             </div>
         </div>
     </div>
-</header>
+</section>
 
 <main class="container app-main">
 
@@ -56,15 +92,23 @@ $examYears   = [$thisYear, $thisYear - 1];
     <div class="app-layout">
 
         <aside class="steps-rail" aria-label="Form progress">
+            <div class="rail-header">
+                <span class="rail-eyebrow">Your application</span>
+                <strong>7 quick steps</strong>
+            </div>
             <ol class="steps-list">
-                <li class="step-item is-active" data-step="1"><span class="step-no">1</span><span class="step-label">Programme</span></li>
-                <li class="step-item"           data-step="2"><span class="step-no">2</span><span class="step-label">Personal</span></li>
-                <li class="step-item"           data-step="3"><span class="step-no">3</span><span class="step-label">Contact</span></li>
-                <li class="step-item"           data-step="4"><span class="step-no">4</span><span class="step-label">Parent / Guardian</span></li>
-                <li class="step-item"           data-step="5"><span class="step-no">5</span><span class="step-label">Academics</span></li>
-                <li class="step-item"           data-step="6"><span class="step-no">6</span><span class="step-label">Documents</span></li>
-                <li class="step-item"           data-step="7"><span class="step-no">7</span><span class="step-label">Review</span></li>
+                <li class="step-item is-active" data-step="1"><span class="step-no">1</span><span class="step-label">Programme</span><span class="step-check" aria-hidden="true"></span></li>
+                <li class="step-item"           data-step="2"><span class="step-no">2</span><span class="step-label">Personal</span><span class="step-check" aria-hidden="true"></span></li>
+                <li class="step-item"           data-step="3"><span class="step-no">3</span><span class="step-label">Contact</span><span class="step-check" aria-hidden="true"></span></li>
+                <li class="step-item"           data-step="4"><span class="step-no">4</span><span class="step-label">Parent / Guardian</span><span class="step-check" aria-hidden="true"></span></li>
+                <li class="step-item"           data-step="5"><span class="step-no">5</span><span class="step-label">Academics</span><span class="step-check" aria-hidden="true"></span></li>
+                <li class="step-item"           data-step="6"><span class="step-no">6</span><span class="step-label">Documents</span><span class="step-check" aria-hidden="true"></span></li>
+                <li class="step-item"           data-step="7"><span class="step-no">7</span><span class="step-label">Review</span><span class="step-check" aria-hidden="true"></span></li>
             </ol>
+            <div class="rail-footer" id="help">
+                <strong>Need help?</strong>
+                <p>Email <a href="mailto:admissions@example.edu">admissions@example.edu</a> or call 1800&#8209;000&#8209;000.</p>
+            </div>
         </aside>
 
         <section class="form-card" aria-labelledby="form-title">
@@ -89,6 +133,18 @@ $examYears   = [$thisYear, $thisYear - 1];
                 <!-- ====================== STEP 1 ====================== -->
                 <fieldset class="step is-active" data-step="1">
                     <legend>Programme details</legend>
+
+                    <div class="field">
+                        <label for="institute">Institute you are applying to <span class="req">*</span></label>
+                        <select id="institute" name="institute" required>
+                            <option value="">&mdash; Choose an institute &mdash;</option>
+                            <?php foreach (INSTITUTES as $i): ?>
+                                <option value="<?= e($i) ?>" <?= old('institute') === $i ? 'selected' : '' ?>><?= e($i) ?></option>
+                            <?php endforeach; ?>
+                        </select>
+                        <p class="hint">All options are fictional demo institutes.</p>
+                        <p class="err" data-for="institute"><?= error('institute') ?></p>
+                    </div>
 
                     <div class="grid two">
                         <div class="field">

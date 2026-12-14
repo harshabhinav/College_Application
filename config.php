@@ -6,10 +6,25 @@ declare(strict_types=1);
  * Change COLLEGE_NAME and ACADEMIC_YEAR here and nowhere else.
  */
 
-const COLLEGE_NAME   = 'Demo Institute of Engineering & Technology';
-const COLLEGE_SHORT  = 'DIET';
+const COLLEGE_NAME   = 'Unified Engineering Admissions Portal';
+const COLLEGE_SHORT  = 'UEA';
 const ACADEMIC_YEAR  = '2026-27';
 const APP_TIMEZONE   = 'Asia/Kolkata';
+
+/**
+ * List of fictional institutes the applicant can apply to.
+ * Add or rename here; both the form and the validator read from this list.
+ */
+const INSTITUTES = [
+    'Demo Institute of Engineering & Technology',
+    'Sunrise Institute of Technology',
+    'Horizon College of Engineering',
+    'Pinnacle Institute of Technology',
+    'Westfield Engineering College',
+    'Northgate University of Technology',
+    'Riverside Institute of Engineering',
+    'Evergreen Institute of Science & Technology',
+];
 
 /** Upload limits (bytes). Kept in sync with php.ini in the Dockerfile. */
 const PHOTO_MAX_BYTES     = 1 * 1024 * 1024;   // 1 MB

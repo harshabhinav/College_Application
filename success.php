@@ -41,9 +41,14 @@ $a = $_SESSION['application'] ?? null;
 <header class="site-header print-header">
     <div class="container header-row">
         <div class="brand">
-            <div class="brand-mark" aria-hidden="true"><?= e(COLLEGE_SHORT) ?></div>
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 10L12 4 2 10l10 6 10-6z"></path>
+                    <path d="M6 12v5c3 2 9 2 12 0v-5"></path>
+                </svg>
+            </div>
             <div>
-                <div class="brand-name"><?= e(COLLEGE_NAME) ?></div>
+                <div class="brand-name"><?= e($a['institute'] ?? COLLEGE_NAME) ?></div>
                 <div class="brand-sub">Application acknowledgement &middot; Academic year <?= e(ACADEMIC_YEAR) ?></div>
             </div>
         </div>
@@ -78,6 +83,7 @@ $a = $_SESSION['application'] ?? null;
         <?php endif; ?>
         <div class="applicant-info">
             <div class="applicant-name"><?= e($a['full_name']) ?></div>
+            <div class="applicant-row"><span>Applied to</span><strong><?= e($a['institute'] ?? '') ?></strong></div>
             <div class="applicant-row"><span>Programme</span><strong><?= e($a['programme']) ?></strong></div>
             <div class="applicant-row"><span>Branch preferences</span>
                 <strong>
