@@ -1,0 +1,9 @@
+.git
+.gitignore
+.github
+*.md
+!README.md
+.vscode
+.idea
+node_modules
+*.log
